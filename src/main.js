@@ -2,6 +2,7 @@ import "../src/styles/main.css";
 import { renderSite } from "./modules/render.js";
 import { initializeNavigation } from "./modules/navigation.js";
 import { initializeFaq } from "./modules/faq.js";
+import { initializeMotion } from "./modules/motion.js";
 
 const config = window.SITE_CONFIG;
 
@@ -12,3 +13,4 @@ if (!config) {
 renderSite(config);
 initializeNavigation();
 initializeFaq();
+initializeMotion();

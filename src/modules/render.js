@@ -7,6 +7,13 @@ const svg = {
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>',
 };
 
+const benefitIcons = [
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M5 16h14"/><circle cx="12" cy="8" r="2"/><circle cx="12" cy="16" r="2"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12zM9 20v-6h6v6M8 9h.01M16 9h.01"/></svg>',
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3-9 11h7l-2 7 9-11h-7z"/></svg>',
+];
+
 function element(tag, className = "", text = "") {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -163,26 +170,57 @@ function createStatus(status) {
   return badge;
 }
 
-function createPreview(product) {
-  const productId = product.id;
-  const preview = element("div", `product-preview preview-${productId}`);
-  const label = element("span", "preview-corner", window.SITE_CONFIG.ui.previewCorner);
-  preview.append(label);
+function createPreviewArt(product) {
   const art = element("div", "preview-art");
-  if (productId === "electrician-landing") {
+  if (product.id === "electrician-landing") {
     art.innerHTML =
-      '<svg viewBox="0 0 420 150"><rect x="14" y="12" width="392" height="126" rx="8"/><path d="M30 30h62M355 30h34M30 48h170M30 61h118M30 92h80M30 105h42"/><rect x="282" y="79" width="106" height="43" rx="4"/><path d="M296 93h68M296 105h46"/></svg>';
-  } else if (productId === "panel-configurator") {
+      '<svg viewBox="0 0 420 190"><rect class="scene-frame" x="16" y="14" width="388" height="162" rx="12"/><path class="scene-line" d="M34 43h352"/><circle class="scene-dot" cx="48" cy="29" r="3"/><circle class="scene-dot" cx="60" cy="29" r="3"/><circle class="scene-dot" cx="72" cy="29" r="3"/><text class="scene-title" x="38" y="69">Услуги электрика</text><text class="scene-caption" x="38" y="88">Монтаж · ремонт · диагностика</text><rect class="scene-row" x="36" y="103" width="348" height="22" rx="5"/><path class="scene-line" d="M48 114h164M337 114h32"/><rect class="scene-row scene-row-active" x="36" y="132" width="348" height="22" rx="5"/><path class="scene-line" d="M48 143h132M337 143h32"/><circle class="scene-amber-dot" cx="320" cy="114" r="4"/><circle class="scene-amber-dot" cx="320" cy="143" r="4"/></svg>';
+  } else if (product.id === "panel-configurator") {
     art.innerHTML =
-      '<svg viewBox="0 0 420 150"><rect x="14" y="12" width="392" height="126" rx="8"/><rect x="30" y="29" width="198" height="30" rx="4"/><rect x="30" y="70" width="198" height="30" rx="4"/><rect x="30" y="111" width="198" height="14" rx="4"/><rect x="250" y="29" width="138" height="96" rx="6"/><path d="M45 44h106M45 85h122M266 51h106M266 67h68M266 96h74"/></svg>';
+      '<svg viewBox="0 0 420 190"><rect class="scene-frame" x="16" y="14" width="388" height="162" rx="12"/><text class="scene-title" x="34" y="42">Сборка щита</text><text class="scene-caption" x="280" y="42">Ввод · защита · линии</text><rect class="panel-board" x="34" y="55" width="352" height="98" rx="8"/><path class="scene-line" d="M52 73h316M52 137h316"/><path class="scene-wire" d="M62 88h286"/><path class="scene-wire scene-wire-pulse" d="M62 88h286"/><g class="panel-module"><rect x="58" y="75" width="42" height="48" rx="4"/><path d="m79 84-8 15h8l-3 10 11-16h-8z"/></g><g class="panel-module panel-module-delay"><rect x="110" y="75" width="42" height="48" rx="4"/><path d="M121 98h20M131 87v22"/></g><g class="panel-module panel-module-delay-2"><rect x="162" y="75" width="42" height="48" rx="4"/><path d="M173 88h20v20h-20z"/></g><g class="panel-module"><rect x="214" y="75" width="42" height="48" rx="4"/><path d="M225 99h20M235 89v20"/></g><g class="panel-module panel-module-delay"><rect x="266" y="75" width="42" height="48" rx="4"/><path d="m287 84-8 15h8l-3 10 11-16h-8z"/></g><g class="panel-module panel-module-delay-2"><rect x="318" y="75" width="42" height="48" rx="4"/><path d="M329 88h20v20h-20z"/></g><text class="scene-caption" x="52" y="168">6 модулей выбрано</text><text class="scene-caption scene-total" x="284" y="168">Смета рассчитана</text></svg>';
   } else {
     art.innerHTML =
-      '<svg viewBox="0 0 420 150"><path d="M104 75h98M218 75h98"/><rect x="30" y="42" width="74" height="66" rx="10"/><rect x="173" y="42" width="74" height="66" rx="10"/><rect x="316" y="42" width="74" height="66" rx="10"/><circle cx="67" cy="75" r="10"/><circle cx="210" cy="75" r="10"/><circle cx="353" cy="75" r="10"/></svg>';
+      '<svg viewBox="0 0 420 190"><path class="process-wire" d="M98 95h90m44 0h90"/><path class="process-wire process-wire-pulse" d="M98 95h90m44 0h90"/><g class="process-node"><rect x="24" y="60" width="74" height="70" rx="12"/><path d="M45 84h32M45 96h23M45 108h28"/></g><g class="process-node process-node-center"><rect x="188" y="60" width="44" height="70" rx="12"/><path d="m208 77-8 16h9l-3 18 14-22h-10z"/></g><g class="process-node process-node-result"><rect x="322" y="60" width="74" height="70" rx="12"/><path d="m343 96 10 10 22-24"/></g><text class="scene-caption" x="32" y="151">Задача</text><text class="scene-caption" x="170" y="151">Сборка</text><text class="scene-caption" x="326" y="151">Результат</text></svg>';
   }
   const illustration = art.querySelector("svg");
   illustration.setAttribute("role", "img");
   illustration.setAttribute("aria-label", product.previewLabel);
-  preview.append(art);
+  return art;
+}
+
+function previewImageUrl(value) {
+  const source = (value || "").trim();
+  const path = source.startsWith("public/")
+    ? source.slice("public/".length)
+    : source.replace(/^\.\//, "");
+  const segments = path.split("/");
+  if (
+    !path.startsWith("media/") ||
+    segments.some((segment) => !segment || segment === "." || segment === "..")
+  ) {
+    return "";
+  }
+  return `./${segments.map(encodeURIComponent).join("/")}`;
+}
+
+function createPreview(product) {
+  const preview = element("div", `product-preview preview-${product.id}`);
+  const label = element("span", "preview-corner", window.SITE_CONFIG.ui.previewCorner);
+  preview.append(label);
+  const imageUrl = previewImageUrl(product.previewImage);
+  if (imageUrl) {
+    const image = element("img", "preview-image");
+    image.src = imageUrl;
+    image.alt = product.previewLabel || "";
+    image.addEventListener(
+      "error",
+      () => image.replaceWith(createPreviewArt(product)),
+      { once: true },
+    );
+    preview.append(image);
+  } else {
+    preview.append(createPreviewArt(product));
+  }
   return preview;
 }
 
@@ -226,8 +264,10 @@ function renderCatalog(config) {
     const demoUrl = safeWebUrl(product.demoUrl);
     if (demoUrl) {
       actions.append(makeLink(product.demoLabel || config.ui.demoLabel, demoUrl, "button button-secondary"));
-    } else if (product.id !== "custom-tool") {
-      append(actions, "p", "demo-note", config.ui.demoUnavailable);
+    } else {
+      const demo = append(actions, "button", "button button-unavailable", config.ui.demoUnavailable);
+      demo.type = "button";
+      demo.disabled = true;
     }
   });
 }
@@ -241,7 +281,8 @@ function renderBenefits(config) {
     const card = append(grid, "article", "benefit-card");
     const top = append(card, "div", "benefit-card-top");
     append(top, "p", "eyebrow", `A${index + 1} //`);
-    const icon = append(top, "span", "benefit-mark", "+");
+    const icon = append(top, "span", "benefit-mark");
+    setSvg(icon, benefitIcons[index % benefitIcons.length]);
     icon.setAttribute("aria-hidden", "true");
     append(card, "h3", "benefit-title", item.title);
     append(card, "p", "benefit-text", item.text);
