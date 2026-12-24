@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "factoryName": "site-factory-core",
+  "engine": "roo-code",
+  "llmGateway": "openrouter",
+  "stack": {
+    "default": {
+      "id": "vite-tailwind-vanilla",
+      "label": "HTML5 + Tailwind CSS + Modular Vanilla JS (Vite)",
+      "runtimeConfigPath": "public/config.js",
+      "deployTarget": "github-pages"
+    },
+    "optional": [
+      {
+        "id": "vite-tailwind-react",
+        "label": "React + Tailwind CSS (Vite)",
+        "triggerCondition": "Explicitly requested in brief for stateful web apps"
+      }
+    ]
+  },
+  "cartridgeSystem": {
+    "directory": ".context",
+    "schemaFile": ".context/_CARTRIDGE_SCHEMA.md",
+    "templateFile": ".context/_TEMPLATE_CARTRIDGE.md",
+    "activeMountFile": ".context/ACTIVE.md",
+    "loadedCartridges": []
+  },
+  "statusProtocol": {
+    "markers": ["[DRAFT]", "[READY]", "[IN_PROGRESS]", "[BUGS_FOUND]", "[APPROVED]"],
+    "handoffMechanism": "new_task"
+  },
+  "nodes": [
+    {
+      "id": "node_cartridge",
+      "type": "context",
+      "slug": "context-cartridge",
+      "label": "Отраслевой картридж",
+      "sourcePath": ".context/ACTIVE.md",
+      "ui": { "x": 80, "y": 260, "accent": "#f59e0b" }
+    },
+    {
+      "id": "node_orchestrator",
+      "type": "agent",
+      "slug": "orchestrator",
+      "label": "Оркестратор (Тимлид)",
+      "rulesDir": ".roo/rules-orchestrator",
+      "modelProfile": {
+        "tier": "reasoning",
+        "recommendedOpenRouterId": "google/gemini-2.5-pro"
+      },
+      "permissions": {
+        "tools": ["read", "edit"],
+        "fileRegex": "^(docs/PLAN\\.md|\\.context/ACTIVE\\.md)$"
+      },
+      "io": {
+        "reads": [".context/ACTIVE.md", "docs/PLAN.md", "docs/CONTENT_SPEC.md", "docs/DESIGN_SYSTEM.md", "docs/QA_REPORT.md"],
+        "writes": ["docs/PLAN.md", ".context/ACTIVE.md"]
+      },
+      "ui": { "x": 360, "y": 100, "accent": "#6366f1" }
+    },
+    {
+      "id": "node_strategist",
+      "type": "agent",
+      "slug": "strategist",
+      "label": "Смысловик (Прототип и тексты)",
+      "rulesDir": ".roo/rules-strategist",
+      "modelProfile": {
+        "tier": "reasoning",
+        "recommendedOpenRouterId": "google/gemini-2.5-pro"
+      },
+      "permissions": {
+        "tools": ["read", "edit"],
+        "fileRegex": "^docs/CONTENT_SPEC\\.md$"
+      },
+      "io": {
+        "reads": ["docs/PLAN.md", ".context/ACTIVE.md"],
+        "writes": ["docs/CONTENT_SPEC.md"]
+      },
+      "ui": { "x": 360, "y": 320, "accent": "#10b981" }
+    },
+    {
+      "id": "node_art_director",
+      "type": "agent",
+      "slug": "art-director",
+      "label": "Арт-директор (Дизайн и Motion/3D)",
+      "rulesDir": ".roo/rules-art-director",
+      "modelProfile": {
+        "tier": "reasoning",
+        "recommendedOpenRouterId": "google/gemini-2.5-pro"
+      },
+      "permissions": {
+        "tools": ["read", "edit"],
+        "fileRegex": "^docs/DESIGN_SYSTEM\\.md$"
+      },
+      "io": {
+        "reads": ["docs/PLAN.md", "docs/CONTENT_SPEC.md", ".context/ACTIVE.md"],
+        "writes": ["docs/DESIGN_SYSTEM.md"]
+      },
+      "ui": { "x": 680, "y": 320, "accent": "#ec4899" }
+    },
+    {
+      "id": "node_frontend",
+      "type": "agent",
+      "slug": "frontend",
+      "label": "Frontend-сборщик",
+      "rulesDir": ".roo/rules-frontend",
+      "modelProfile": {
+        "tier": "coding",
+        "recommendedOpenRouterId": "google/gemini-2.5-pro"
+      },
+      "permissions": {
+        "tools": ["read", "edit", "command"],
+        "fileRegex": "^(index\\.html|package\\.json|vite\\.config\\.(js|ts)|tailwind\\.config\\.(js|ts)|postcss\\.config\\.(js|ts)|src/.*|public/.*)$"
+      },
+      "io": {
+        "reads": ["docs/PLAN.md", "docs/CONTENT_SPEC.md", "docs/DESIGN_SYSTEM.md", "docs/QA_REPORT.md"],
+        "writes": ["index.html", "package.json", "vite.config.js", "public/config.js", "src/"]
+      },
+      "ui": { "x": 1000, "y": 320, "accent": "#3b82f6" }
+    },
+    {
+      "id": "node_qa_devops",
+      "type": "agent",
+      "slug": "qa-devops",
+      "label": "QA & DevOps (Браузер + Git)",
+      "rulesDir": ".roo/rules-qa-devops",
+      "modelProfile": {
+        "tier": "fast-multimodal",
+        "recommendedOpenRouterId": "google/gemini-2.5-flash"
+      },
+      "permissions": {
+        "tools": ["read", "edit", "browser", "command"],
+        "fileRegex": "^(docs/QA_REPORT\\.md|\\.github/workflows/.*)$"
+      },
+      "io": {
+        "reads": ["docs/PLAN.md", "docs/CONTENT_SPEC.md", "docs/DESIGN_SYSTEM.md", "src/", "public/config.js"],
+        "writes": ["docs/QA_REPORT.md", ".github/workflows/deploy.yml"]
+      },
+      "ui": { "x": 1000, "y": 100, "accent": "#ef4444" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_cartridge_orchestrator",
+      "source": "node_cartridge",
+      "target": "node_orchestrator",
+      "type": "context-inject",
+      "artifact": ".context/ACTIVE.md"
+    },
+    {
+      "id": "e_cartridge_strategist",
+      "source": "node_cartridge",
+      "target": "node_strategist",
+      "type": "context-inject",
+      "artifact": ".context/ACTIVE.md"
+    },
+    {
+      "id": "e_cartridge_art",
+      "source": "node_cartridge",
+      "target": "node_art_director",
+      "type": "context-inject",
+      "artifact": ".context/ACTIVE.md"
+    },
+    {
+      "id": "e_orch_strat",
+      "source": "node_orchestrator",
+      "target": "node_strategist",
+      "type": "handoff",
+      "artifact": "docs/PLAN.md",
+      "condition": "Stage 1: Content"
+    },
+    {
+      "id": "e_strat_art",
+      "source": "node_strategist",
+      "target": "node_art_director",
+      "type": "handoff",
+      "artifact": "docs/CONTENT_SPEC.md",
+      "condition": "status == [READY]"
+    },
+    {
+      "id": "e_art_front",
+      "source": "node_art_director",
+      "target": "node_frontend",
+      "type": "handoff",
+      "artifact": "docs/DESIGN_SYSTEM.md",
+      "condition": "status == [READY]"
+    },
+    {
+      "id": "e_front_qa",
+      "source": "node_frontend",
+      "target": "node_qa_devops",
+      "type": "handoff",
+      "artifact": "src/",
+      "condition": "build == PASS"
+    },
+    {
+      "id": "e_qa_front_bugloop",
+      "source": "node_qa_devops",
+      "target": "node_frontend",
+      "type": "loop-back",
+      "artifact": "docs/QA_REPORT.md",
+      "condition": "status == [BUGS_FOUND]"
+    },
+    {
+      "id": "e_qa_orch_done",
+      "source": "node_qa_devops",
+      "target": "node_orchestrator",
+      "type": "complete",
+      "artifact": "docs/QA_REPORT.md",
+      "condition": "status == [APPROVED]"
+    }
+  ]
+}

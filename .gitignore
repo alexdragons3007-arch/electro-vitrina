@@ -1,0 +1,22 @@
+# Зависимости и кэш сборщика
+node_modules/
+dist/
+.vite/
+*.local
+
+# Логи и временные файлы
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Секреты и локальные ключи (ключи OpenRouter никогда не храним в репозитории)
+.env
+.env.*
+!.env.example
+
+# Временные файлы редактора
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
